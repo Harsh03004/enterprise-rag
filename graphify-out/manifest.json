@@ -474,9 +474,9 @@
     "semantic_hash": "24bd16bfac5daf5008ba273774790dfc"
   },
   "backend/app/services/rag.py": {
-    "mtime": 1795518386.8370135,
-    "seen": 1795518411.8191135,
-    "ast_hash": "331dcdc994253364bfea2cc8c570d0e6",
+    "mtime": 1797187084.2077851,
+    "seen": 1797187630.6205864,
+    "ast_hash": "837dec7ec909d4e16853b9c19be040b9",
     "semantic_hash": ""
   },
   "backend/app/services/reranking.py": {
@@ -918,10 +918,10 @@
     "semantic_hash": "1ce8656c21985096a67e9ba822240a9e"
   },
   "backend/app/services/grounding.py": {
-    "mtime": 1794652527.3085392,
-    "seen": 1795173785.4057572,
-    "ast_hash": "fb6e5376f5152b3b2d98835bbbbd59ef",
-    "semantic_hash": "fb6e5376f5152b3b2d98835bbbbd59ef"
+    "mtime": 1797187084.174785,
+    "seen": 1797187630.6205842,
+    "ast_hash": "d0d07c62ceabf543043ef172d7f04daf",
+    "semantic_hash": ""
   },
   "backend/evaluation/calibrate_grounding.py": {
     "mtime": 1794652527.310785,
@@ -930,10 +930,10 @@
     "semantic_hash": "5e4d24d1e0678a9f50c8f4d226b25900"
   },
   "backend/test_grounding.py": {
-    "mtime": 1794652527.321675,
-    "seen": 1795173785.4057834,
-    "ast_hash": "daa19f5750bc5cd1bcc2842a0413cc0a",
-    "semantic_hash": "daa19f5750bc5cd1bcc2842a0413cc0a"
+    "mtime": 1797187084.2427855,
+    "seen": 1797187630.6205983,
+    "ast_hash": "3c9669eb00ac8ef6efd6e0386518f164",
+    "semantic_hash": ""
   },
   "backend/app/evaluation/llm_cache.py": {
     "mtime": 1794652527.3043525,
@@ -1011,6 +1011,18 @@
     "mtime": 1795194714.3876421,
     "seen": 1795518411.8191736,
     "ast_hash": "d2fc0310d6b2c29e50b038f863b486a7",
+    "semantic_hash": ""
+  },
+  ".codex/hooks.json": {
+    "mtime": 1797187507.091198,
+    "seen": 1797187630.6205142,
+    "ast_hash": "0ec28cbb06418ab1ee635533bc9db436",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1797187436.5758321,
+    "seen": 1797187630.620626,
+    "ast_hash": "6a47d64fcc136324ca395065a707ef76",
     "semantic_hash": ""
   }
 }

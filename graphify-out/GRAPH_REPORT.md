@@ -1,38 +1,38 @@
-# Graph Report - enterprise-rag  (2026-11-24)
+# Graph Report - enterprise-rag  (2026-12-14)
 
 ## Corpus Check
-- 155 files · ~76,991 words
+- 157 files · ~77,628 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 15 file(s) not represented in the graph (top: (none) 8, .css 2, .example 1)
 
 ## Summary
-- 1253 nodes · 2842 edges · 111 communities (74 shown, 37 thin omitted)
+- 1260 nodes · 2849 edges · 105 communities (66 shown, 39 thin omitted)
 - Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 156 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e481ba96`
+- Built from commit: `ba9d144d`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- Frontend Chat & API Clients
+- apiFetch
 - collections.py
 - IngestionBoundaryTests
 - typing
 - package.json
-- llm.py
+- Layout.tsx
 - local backend service (FastAPI + alembic)
-- _patch_pipeline
+- test_rag_pipeline.py
 - calibrate_grounding.py
-- rag.py
+- stream_answer
 - text_extraction.py
 - conversations.py
 - logging.py
 - sqlalchemy
+- api/dependencies.py
+- llm_cache.py
 - users.py
-- runner.py
-- test_hardening.py
 - ChatContractTests
 - compilerOptions
 - Document
@@ -42,34 +42,34 @@
 - grounding.py
 - admin.ts
 - compilerOptions
-- schemas/user.py
+- Chat
 - test_grounding.py
-- react
-- get_rag_config
-- evaluator.py
-- AdminContent.tsx
+- Chat.tsx
+- dataset.py
+- runner.py
+- pathlib
 - api/auth.ts
-- schemas/chat.py
+- test_hardening.py
 - ground_answer
 - Remaining Product Acceptance Work
-- search_similar_chunks
-- compare_summaries
+- retrieval.py
+- collections_abc
 - split_sentences
 - build_context_and_sources
 - RagOutcome
-- DocumentChunk
+- chunking.py
 - Passwords and MFA rules (14-char minimum)
-- Evaluations.tsx
-- AdminSettings.tsx
-- config.py
+- web_extraction.py
+- FinalizeAnswerTests
+- rag.py
 - Empty Provider Response Handling
-- verify_password
+- compare_summaries
 - run_evaluation.sh
 - User
 - lexically_supported
 - LexicalSupportTests
 - types/auth.ts
-- AdminContentTests
+- AGENTS.md
 - Bluesky Icon
 - Stacked rounded layers visual motif
 - tsconfig.json
@@ -89,22 +89,16 @@
 - React Logo
 - Vite Logo
 - backend
-- test_rag_pipeline.py
 - document_service.py
 - main.py
 - Northwind Analytics Employee Handbook
 - Enterprise RAG
-- documents.py
-- upload_document
 - _load_resumable
 - Free self-hosted deployment (Oracle Cloud Always Free + DuckDNS)
-- crud/document.py
 - Installing the tools
 - Manual RAG test cases
-- 9f6316708db3_add_embeddings_to_document_chunks.py
-- load_dataset
-- verify_citations
-- reranking.py
+- DatasetIntegrityTests
+- re
 - Deployment Runbook
 - evaluation service (runs app.evaluation.runner)
 - production backend service
@@ -156,47 +150,47 @@
 - **Single-host production stack services** — infrastructure_docker_docker_compose_production_redis, infrastructure_docker_docker_compose_production_backend, infrastructure_docker_docker_compose_production_worker, infrastructure_docker_docker_compose_production_scheduler, infrastructure_docker_docker_compose_production_frontend, infrastructure_docker_docker_compose_production_proxy [EXTRACTED 1.00]
 - **Social and community platform icons** — frontend_public_icons_bluesky_icon, frontend_public_icons_discord_icon, frontend_public_icons_github_icon, frontend_public_icons_x_icon [INFERRED 0.75]
 
-## Communities (111 total, 37 thin omitted)
+## Communities (105 total, 39 thin omitted)
 
-### Community 0 - "Frontend Chat & API Clients"
-Cohesion: 0.05
-Nodes (66): ChatSource, ChatStreamEvent, streamChat(), StreamChatOptions, apiFetch(), Collection, createCollection(), deleteCollection() (+58 more)
+### Community 0 - "apiFetch"
+Cohesion: 0.14
+Nodes (28): apiFetch(), createCollection(), deleteCollection(), renameCollection(), deleteConversation(), renameConversation(), addWebsite(), assignDocumentToCollection() (+20 more)
 
 ### Community 1 - "collections.py"
 Cohesion: 0.20
 Nodes (20): create_new_collection(), list_user_collections(), delete, get, patch, post, Session, remove_collection() (+12 more)
 
 ### Community 2 - "IngestionBoundaryTests"
-Cohesion: 0.12
-Nodes (12): _read_bounded_html(), validate_url(), Update job/document state and return retries left after this attempt., _record_processing_failure(), IngestionBoundaryTests, bs4, Exception, httpx (+4 more)
+Cohesion: 0.17
+Nodes (7): sanitize_filename(), validate_upload_filename(), validate_url(), Update job/document state and return retries left after this attempt., _record_processing_failure(), IngestionBoundaryTests, Exception
 
 ### Community 4 - "package.json"
 Cohesion: 0.05
 Nodes (44): dependencies, react, react-dom, react-markdown, react-router-dom, remark-gfm, devDependencies, eslint (+36 more)
 
-### Community 5 - "llm.py"
-Cohesion: 0.18
-Nodes (15): generate_response(), _get_client(), _messages(), _provider_failure_hint(), Stream an LLM response token by token. The function yields only non-empty text…, Chat messages for one request. Qwen3 models "think" before answering by…, Provider-specific request parameters. Gemini 2.5 Flash/Flash-Lite think by…, Return the configured LLM client and model. Supported providers: - gemini -… (+7 more)
+### Community 5 - "Layout.tsx"
+Cohesion: 0.12
+Nodes (14): getCollections(), getConversations(), Document, Layout(), handleCollectionCreated(), handleSelectCollection(), loadCollections(), loadConversations() (+6 more)
 
 ### Community 6 - "local backend service (FastAPI + alembic)"
 Cohesion: 0.43
 Nodes (7): local backend service (FastAPI + alembic), local frontend service (nginx), local postgres service (pgvector pg17), local redis service, local scheduler service (Celery beat), uploaded_files volume (shared by API and worker), local worker service (Celery)
 
-### Community 7 - "_patch_pipeline"
-Cohesion: 0.22
-Nodes (6): ChatEntryPointTests, _patch_pipeline(), PipelineTestCase, Starlette runs each generator step in a fresh context copy (the bug that stored…, Patch retrieval, generation and grounding around the real orchestration., RunRagPipelineTests
+### Community 7 - "test_rag_pipeline.py"
+Cohesion: 0.07
+Nodes (17): GroundingResult, AdminContentTests, Admin content endpoints: access control and filter validation (no database)., ChatEntryPointTests, ConfidenceGateTests, OverviewQuestionTests, PageReferenceTests, PassageRerankTests (+9 more)
 
 ### Community 8 - "calibrate_grounding.py"
-Cohesion: 0.13
-Nodes (22): evaluate_case(), Run one case through the same pipeline chat uses, without persistence., contains_phrase(), forbidden_hits(), matched_facts(), normalize_text(), Deterministic scoring functions for RAG evaluation., Lowercase, replace punctuation with spaces and collapse whitespace. (+14 more)
+Cohesion: 0.20
+Nodes (16): Any, cache_get(), cache_key(), cache_set(), generate_embeddings(), _load_model(), is_model_refusal(), context_prefix() (+8 more)
 
-### Community 9 - "rag.py"
-Cohesion: 0.16
-Nodes (29): add_message(), extract_document_reference(), find_documents(), Session, get_last_used_provider(), reset_last_used_provider(), answer_question(), begin_rag_request() (+21 more)
+### Community 9 - "stream_answer"
+Cohesion: 0.15
+Nodes (25): add_message(), extract_document_reference(), Rewrite a user's question into a standalone search query. The rewritten query…, rewrite_query(), answer_question(), build_conversation_context(), finalize_answer(), passes_confidence_gate() (+17 more)
 
 ### Community 10 - "text_extraction.py"
-Cohesion: 0.08
-Nodes (29): extract_docx(), extract_docx_images(), extract_pdf(), extract_pdf_page_blocks(), extract_pdf_pages(), extract_text(), extract_text_blocks(), is_usable_text() (+21 more)
+Cohesion: 0.13
+Nodes (23): extract_docx(), extract_docx_images(), extract_pdf(), extract_pdf_page_blocks(), extract_pdf_pages(), extract_text(), is_usable_text(), ocr_page() (+15 more)
 
 ### Community 11 - "conversations.py"
 Cohesion: 0.19
@@ -204,91 +198,91 @@ Nodes (24): create_new_conversation(), get_conversation_detail(), list_user_conv
 
 ### Community 12 - "logging.py"
 Cohesion: 0.13
-Nodes (15): configure_logging(), JsonFormatter, Structured logging shared by the API and the Celery worker. Every record…, RequestIdFilter, _bind_task_id(), _configure_worker_logging(), _unbind_task_id(), JsonLoggingTests (+7 more)
+Nodes (16): configure_logging(), JsonFormatter, Structured logging shared by the API and the Celery worker. Every record…, RequestIdFilter, _bind_task_id(), _configure_worker_logging(), _unbind_task_id(), JsonLoggingTests (+8 more)
 
 ### Community 13 - "sqlalchemy"
-Cohesion: 0.26
-Nodes (11): Run migrations in 'offline' mode. This configures the context with just a URL…, Run migrations in 'online' mode. In this scenario we need to create an Engine…, run_migrations_offline(), run_migrations_online(), Base, Message, datetime, DeclarativeBase (+3 more)
+Cohesion: 0.22
+Nodes (14): Run migrations in 'offline' mode. This configures the context with just a URL…, Run migrations in 'online' mode. In this scenario we need to create an Engine…, run_migrations_offline(), run_migrations_online(), Base, Message, ProcessingJob, QueryEvent (+6 more)
 
-### Community 14 - "users.py"
-Cohesion: 0.15
-Nodes (17): get_current_admin(), get_current_user(), Session, get_me(), is_admin_email(), decode_access_token(), get_db(), Session (+9 more)
+### Community 14 - "api/dependencies.py"
+Cohesion: 0.09
+Nodes (15): get_current_admin(), get_current_user(), Session, is_admin_email(), create_access_token(), decode_access_token(), get_db(), Session (+7 more)
 
-### Community 15 - "runner.py"
-Cohesion: 0.14
-Nodes (16): argparse, LlmCache, Path, Local cache of LLM drafts for evaluation runs. Generation is the only step of…, _can_compare_regression(), _fmt(), main(), _print_case() (+8 more)
+### Community 15 - "llm_cache.py"
+Cohesion: 0.22
+Nodes (6): LlmCache, Path, Local cache of LLM drafts for evaluation runs. Generation is the only step of…, hashlib, os, tempfile
 
-### Community 16 - "test_hardening.py"
-Cohesion: 0.14
-Nodes (19): login(), post, Session, register_user(), create_access_token(), hash_password(), create_user(), get_user_by_email() (+11 more)
+### Community 16 - "users.py"
+Cohesion: 0.11
+Nodes (32): login(), post, Session, register_user(), change_password(), get_me(), get_my_analytics(), get (+24 more)
 
 ### Community 17 - "ChatContractTests"
-Cohesion: 0.14
-Nodes (4): patch, update_admin_user_status(), validate_user_status_change(), ChatContractTests
+Cohesion: 0.07
+Nodes (17): patch, update_admin_user_status(), validate_user_status_change(), generate_response(), _get_client(), _messages(), _provider_failure_hint(), Stream an LLM response token by token. The function yields only non-empty text… (+9 more)
 
 ### Community 18 - "compilerOptions"
 Cohesion: 0.10
 Nodes (19): compilerOptions, allowArbitraryExtensions, allowImportingTsExtensions, erasableSyntaxOnly, jsx, lib, module, moduleDetection (+11 more)
 
 ### Community 19 - "Document"
-Cohesion: 0.22
-Nodes (13): main(), Document, ProcessingJob, process_document(), Session, materialize_uploaded_file(), Yield a local path for parser libraries, downloading S3 objects to a temp file…, generate_embedding() (+5 more)
+Cohesion: 0.20
+Nodes (14): argparse, main(), DocumentChunk, Document, process_document(), Session, find_documents(), Session (+6 more)
 
 ### Community 20 - "test_evaluation.py"
-Cohesion: 0.13
-Nodes (12): chunk_relevance(), citation_scores(), passage_in_text(), Whether a labelled evidence quote appears in a chunk (whitespace/case-…, Map each (filename, content) chunk to the indexes of passages it contains., Retrieval quality for one ranked list, given per-chunk relevance sets.…, Precision/recall of cited [Source N] labels against sources holding evidence.…, retrieval_scores() (+4 more)
+Cohesion: 0.11
+Nodes (21): chunk_relevance(), citation_scores(), contains_phrase(), forbidden_hits(), matched_facts(), normalize_text(), passage_in_text(), Deterministic scoring functions for RAG evaluation. (+13 more)
 
 ### Community 21 - "App.tsx"
-Cohesion: 0.22
-Nodes (13): login(), register(), AdminRoute(), Header(), HeaderProps, ProtectedRoute(), ProtectedRouteProps, useAuth() (+5 more)
+Cohesion: 0.14
+Nodes (21): login(), register(), AUTH_EXPIRED_EVENT, App(), AdminRoute(), Header(), HeaderProps, ProtectedRoute() (+13 more)
 
 ### Community 22 - "corpus.py"
-Cohesion: 0.19
-Nodes (16): asyncio, corpus_fingerprint(), CorpusScope, ensure_corpus(), _evaluation_collection(), _evaluation_user(), _ingest_file(), Path (+8 more)
+Cohesion: 0.07
+Nodes (54): asyncio, chat(), chat_stream(), event_generator(), post, Session, ingest_url(), list_documents() (+46 more)
 
 ### Community 23 - "grounding.py"
-Cohesion: 0.16
-Nodes (17): _best_support(), _context_prefix(), _cosine(), _document_label(), entailment_scores(), _hypothesis(), _load_entailment_model(), Sentence-level grounding of generated answers. Every factual sentence in an… (+9 more)
+Cohesion: 0.14
+Nodes (19): _best_support(), _context_prefix(), _cosine(), _diameter_evidence(), _document_label(), entailment_scores(), _hypothesis(), _load_entailment_model() (+11 more)
 
 ### Community 24 - "admin.ts"
-Cohesion: 0.21
-Nodes (14): AdminAnalytics, AdminSummary, AdminUser, AnalyticsPoint, DocumentStatus, EvaluationSummary, getAdminAnalytics(), getAdminSummary() (+6 more)
+Cohesion: 0.08
+Nodes (43): AdminAnalytics, AdminCollection, AdminDocument, AdminSummary, AdminUser, AnalyticsPoint, deleteAdminCollection(), deleteAdminDocument() (+35 more)
 
 ### Community 25 - "compilerOptions"
 Cohesion: 0.12
 Nodes (16): compilerOptions, allowImportingTsExtensions, erasableSyntaxOnly, lib, module, moduleDetection, noEmit, noFallthroughCasesInSwitch (+8 more)
 
-### Community 26 - "schemas/user.py"
-Cohesion: 0.42
-Nodes (8): CurrentUserResponse, PasswordChange, BaseModel, UserBase, UserCreate, UserLogin, UsernameUpdate, UserResponse
+### Community 26 - "Chat"
+Cohesion: 0.18
+Nodes (13): streamChat(), getConversation(), retryDocumentProcessing(), handleRetryDocument(), Chat(), getCitationMarkdownComponents(), handleKeyDown(), handleQuestionChange() (+5 more)
 
 ### Community 27 - "test_grounding.py"
-Cohesion: 0.17
-Nodes (7): CitationFormatTests, fake_embeddings(), fake_entailment(), FinalizeAnswerTests, recording(), GroundingTestCase, Tests for sentence-level grounding (the entailment model is replaced by a stub).
+Cohesion: 0.21
+Nodes (7): CitationFormatTests, fake_embeddings(), fake_entailment(), recording(), GroundingTestCase, Tests for sentence-level grounding (the entailment model is replaced by a stub)., unittest_mock
 
-### Community 28 - "react"
-Cohesion: 0.18
-Nodes (9): AUTH_EXPIRED_EVENT, App(), AuthContext, AuthContextType, TOKEN_KEY, AuthProvider(), frontend_src_index, react (+1 more)
+### Community 28 - "Chat.tsx"
+Cohesion: 0.29
+Nodes (11): ChatSource, ChatStreamEvent, StreamChatOptions, Collection, Conversation, ConversationDetail, createConversation(), Message (+3 more)
 
-### Community 29 - "get_rag_config"
-Cohesion: 0.17
-Nodes (14): chat(), chat_stream(), event_generator(), post, Session, QueryEvent, get_admin_analytics(), get_query_summary() (+6 more)
-
-### Community 30 - "evaluator.py"
-Cohesion: 0.20
-Nodes (11): Evaluation dataset format (version 2). A dataset is a JSON object:: {…, EvaluationResult, _median_words(), Score evaluation cases against the production RAG pipeline., Aggregate scores; each metric averages only the cases it applies to., summarize_results(), average(), extract_citation_ids() (+3 more)
-
-### Community 31 - "AdminContent.tsx"
+### Community 29 - "dataset.py"
 Cohesion: 0.26
-Nodes (13): AdminCollection, AdminDocument, deleteAdminCollection(), deleteAdminDocument(), getAdminCollections(), getAdminDocuments(), retryAdminDocument(), AdminContent() (+5 more)
+Nodes (7): EvaluationCase, EvaluationDataset, load_dataset(), Passage, Path, Evaluation dataset format (version 2). A dataset is a JSON object:: {…, DatasetValidationTests
+
+### Community 30 - "runner.py"
+Cohesion: 0.18
+Nodes (16): evaluate_case(), EvaluationResult, _median_words(), Score evaluation cases against the production RAG pipeline., Aggregate scores; each metric averages only the cases it applies to., Run one case through the same pipeline chat uses, without persistence., summarize_results(), average() (+8 more)
+
+### Community 31 - "pathlib"
+Cohesion: 0.18
+Nodes (6): build(), Document, Generate the Orion product specification PDF used by the evaluation corpus. The…, Writer, fitz, pathlib
 
 ### Community 32 - "api/auth.ts"
-Cohesion: 0.29
-Nodes (12): changePassword(), CurrentUser, getCurrentUser(), LoginRequest, LoginResponse, RegisterRequest, updateUsername(), User (+4 more)
+Cohesion: 0.20
+Nodes (13): changePassword(), CurrentUser, getCurrentUser(), LoginRequest, LoginResponse, RegisterRequest, updateUsername(), User (+5 more)
 
-### Community 33 - "schemas/chat.py"
-Cohesion: 0.47
-Nodes (4): ChatRequest, ChatResponse, ChatSource, BaseModel
+### Community 33 - "test_hardening.py"
+Cohesion: 0.36
+Nodes (6): ChatRequest, ChatResponse, ChatSource, BaseModel, contextlib, sqlalchemy_dialects
 
 ### Community 34 - "ground_answer"
 Cohesion: 0.24
@@ -298,57 +292,45 @@ Nodes (5): ground_answer(), Replace a sentence's citations with one citation, be
 Cohesion: 0.18
 Nodes (13): Admin Analytics and Runtime RAG Settings, Authentication and Admin Access Controls, Document Ingestion and Processing Reliability, Document Intelligence and Object Storage, Evaluation Regression Workflow and Diagnostics, Frontend Lint CI Gate, Frontend Expired Session Recovery, Incomplete Evaluation Run Handling (+5 more)
 
-### Community 36 - "search_similar_chunks"
-Cohesion: 0.33
-Nodes (6): keyword_query(), overview_chunks(), Session, Opening chunks of the most recent documents in scope, in reading order., OR-combine the question's words for websearch_to_tsquery. Stop words are…, search_similar_chunks()
-
-### Community 37 - "compare_summaries"
-Cohesion: 0.10
-Nodes (3): compare_summaries(), RegressionTests, collections_abc
+### Community 36 - "retrieval.py"
+Cohesion: 0.22
+Nodes (11): generate_embedding(), embed_document_chunk(), Session, keyword_query(), overview_chunks(), Session, Page numbers a question refers to ("page 3", "p. 3", "pages 2-4", "pages 2 and…, Opening chunks of the most recent documents in scope, in reading order. (+3 more)
 
 ### Community 38 - "split_sentences"
 Cohesion: 0.38
 Nodes (4): _clean_claim(), Split an answer into sentences with character spans into the original text., split_sentences(), SegmentationTests
 
 ### Community 39 - "build_context_and_sources"
-Cohesion: 0.13
-Nodes (14): build_context(), build_context_and_sources(), build_rag_prompt(), build_sources(), group_results_by_document(), prepare_generation(), prepare_results(), Remove duplicate/empty chunks while preserving relevance. This is shared by… (+6 more)
+Cohesion: 0.20
+Nodes (10): build_context(), build_context_and_sources(), build_sources(), group_results_by_document(), prepare_results(), Remove duplicate/empty chunks while preserving relevance. This is shared by…, Group results by document and restore original chunk order., Build the final bounded LLM context and exact source metadata. Chunks are… (+2 more)
 
 ### Community 40 - "RagOutcome"
-Cohesion: 0.22
-Nodes (7): EvaluationCase, Passage, RagOutcome, Result of one pipeline run, before persistence or caching. status is one of:…, DatasetValidationTests, EvaluateCaseTests, _ranked()
+Cohesion: 0.38
+Nodes (4): RagOutcome, Result of one pipeline run, before persistence or caching. status is one of:…, EvaluateCaseTests, _ranked()
 
-### Community 41 - "DocumentChunk"
-Cohesion: 0.21
-Nodes (10): create_document_chunk(), create_document_chunks(), Session, DocumentChunk, chunk_text(), chunk_text_with_metadata(), ChunkData, embed_document_chunk() (+2 more)
+### Community 41 - "chunking.py"
+Cohesion: 0.24
+Nodes (8): create_document_chunk(), create_document_chunks(), Session, chunk_text(), chunk_text_with_metadata(), ChunkData, dataclasses, tiktoken
 
-### Community 43 - "Evaluations.tsx"
-Cohesion: 0.31
-Nodes (9): EvaluationRun, EvaluationRunSummary, getEvaluationRun(), getEvaluationRuns(), Evaluations(), selectRun(), formatMetric(), METRICS (+1 more)
+### Community 43 - "web_extraction.py"
+Cohesion: 0.20
+Nodes (7): _read_bounded_html(), bs4, httpx, ipaddress, Response, socket, urllib_parse
 
-### Community 44 - "AdminSettings.tsx"
-Cohesion: 0.29
-Nodes (7): getRagSettings(), RagSettings, updateRagSettings(), AdminNav(), LINKS, AdminSettings(), save()
-
-### Community 45 - "config.py"
-Cohesion: 0.28
-Nodes (10): Any, Settings, cache_get(), cache_key(), cache_set(), generate_embeddings(), _load_model(), BaseSettings (+2 more)
+### Community 45 - "rag.py"
+Cohesion: 0.12
+Nodes (19): Settings, get_last_used_provider(), reset_last_used_provider(), begin_rag_request(), _bind_timings(), build_rag_prompt(), extract_citation_ids(), normalize_citation_groups() (+11 more)
 
 ### Community 46 - "Empty Provider Response Handling"
 Cohesion: 0.25
 Nodes (9): Empty Non-streaming Generation Validation, Empty Provider Response Handling, Empty-response Regression Tests, Empty Streaming Response Validation, Configured LLM Provider Fallback, LLM Provider Configuration and Docker Connectivity, Qwen3 Live Smoke Verification, RAG Retrieval, Context, Citation, and Grounding (+1 more)
-
-### Community 47 - "verify_password"
-Cohesion: 0.14
-Nodes (9): change_password(), get_my_analytics(), get, patch, post, Session, update_me(), verify_password() (+1 more)
 
 ### Community 48 - "run_evaluation.sh"
 Cohesion: 0.38
 Nodes (5): env_value(), EVAL_MEMORY, OLLAMA_MEMORY, run_evaluation.sh script, to_mb()
 
 ### Community 49 - "User"
-Cohesion: 0.28
-Nodes (20): admin_analytics(), admin_collections(), admin_delete_collection(), admin_delete_document(), admin_documents(), admin_retry_document(), admin_summary(), admin_users() (+12 more)
+Cohesion: 0.24
+Nodes (22): admin_analytics(), admin_collections(), admin_delete_collection(), admin_delete_document(), admin_documents(), admin_retry_document(), admin_summary(), admin_users() (+14 more)
 
 ### Community 50 - "lexically_supported"
 Cohesion: 0.40
@@ -366,13 +348,9 @@ Nodes (4): Bluesky Icon, Discord Icon, GitHub Icon, X Icon
 Cohesion: 0.67
 Nodes (3): Hero illustration, Purple-accented lower layer, Stacked rounded layers visual motif
 
-### Community 79 - "test_rag_pipeline.py"
-Cohesion: 0.10
-Nodes (11): GroundingResult, has_sufficient_confidence(), Determine whether the strongest retrieved chunk is relevant enough to support…, Page numbers a question refers to ("page 3", "p. 3", "pages 2-4", "pages 2 and…, requested_pages(), ConfidenceGateTests, LlmMessageTests, OverviewQuestionTests (+3 more)
-
 ### Community 80 - "document_service.py"
-Cohesion: 0.17
-Nodes (11): UploadFile, Remove an uploaded file only when its resolved path is inside storage., remove_uploaded_file(), _s3_client(), sanitize_filename(), save_uploaded_file(), validate_upload_filename(), boto3 (+3 more)
+Cohesion: 0.29
+Nodes (7): materialize_uploaded_file(), Yield a local path for parser libraries, downloading S3 objects to a temp file…, _s3_client(), boto3, botocore_config, botocore_exceptions, uuid
 
 ### Community 81 - "main.py"
 Cohesion: 0.18
@@ -386,14 +364,6 @@ Nodes (11): Annual Leave, Equipment, Expenses, Leave, Northwind Analytics Employ
 Cohesion: 0.18
 Nodes (11): Configuration reference, Contents, Enterprise RAG, Features, How it works, Production deployment, Project structure, Quick start with Docker (recommended) (+3 more)
 
-### Community 84 - "documents.py"
-Cohesion: 0.42
-Nodes (8): patch, rename_document(), update_document_collection_route(), DocumentCollectionUpdate, DocumentResponse, DocumentUpdate, DocumentURLCreate, BaseModel
-
-### Community 85 - "upload_document"
-Cohesion: 0.29
-Nodes (10): ingest_url(), list_documents(), get, post, Session, UploadFile, retry_document_processing(), upload_document() (+2 more)
-
 ### Community 86 - "_load_resumable"
 Cohesion: 0.27
 Nodes (6): _load_resumable(), Path, Write a complete checkpoint without leaving a truncated result file., Completed results from an earlier run with identical settings, if any., _write_json_atomic(), ResumeTests
@@ -401,10 +371,6 @@ Nodes (6): _load_resumable(), Path, Write a complete checkpoint without leaving 
 ### Community 87 - "Free self-hosted deployment (Oracle Cloud Always Free + DuckDNS)"
 Cohesion: 0.20
 Nodes (10): 1. Create the server (Oracle Cloud console), 2. Point a free domain at it (DuckDNS), 3. Prepare the server, 4. Get the code and configure it, 5. Start it, 6. Daily backups, 7. Updating, Free self-hosted deployment (Oracle Cloud Always Free + DuckDNS) (+2 more)
-
-### Community 88 - "crud/document.py"
-Cohesion: 0.42
-Nodes (8): delete, remove_document(), create_document(), delete_document(), get_document(), Session, update_document_collection(), update_document_filename()
 
 ### Community 89 - "Installing the tools"
 Cohesion: 0.22
@@ -414,17 +380,13 @@ Nodes (9): Docker and Docker Compose, Git, Installing the tools, Node.js 22, Oll
 Cohesion: 0.25
 Nodes (7): Employee handbook, Employee handbook + IT security policy, IT security policy, Manual RAG test cases, Orion spec (PDF), Should refuse (not in any document), StuMeet report
 
-### Community 92 - "load_dataset"
-Cohesion: 0.29
-Nodes (5): EvaluationDataset, load_dataset(), Path, DatasetIntegrityTests, Labels must stay valid against the committed corpus and real chunking.
-
-### Community 93 - "verify_citations"
-Cohesion: 0.29
-Nodes (4): normalize_citation_groups(), Rewrite "[Source 1, Source 2]" / "[1, 2]" / "[Sources 1 and 2]" as "[Source 1]…, Verify that every [Source N] citation in the answer refers to a source that…, verify_citations()
-
-### Community 94 - "reranking.py"
+### Community 92 - "DatasetIntegrityTests"
 Cohesion: 0.33
-Nodes (5): passage_windows(), Overlapping windows of a few sentences/lines from a chunk., Rank chunks by their best-matching passage. A 400-token chunk often mixes…, rerank_chunks(), sentence_transformers
+Nodes (3): _contains(), DatasetIntegrityTests, Labels must stay valid against the committed corpus and real chunking.
+
+### Community 94 - "re"
+Cohesion: 0.22
+Nodes (8): has_sufficient_confidence(), passage_windows(), Overlapping windows of a few sentences/lines from a chunk., Rank chunks by their best-matching passage. A 400-token chunk often mixes…, Determine whether the strongest retrieved chunk is relevant enough to support…, rerank_chunks(), re, sentence_transformers
 
 ### Community 95 - "Deployment Runbook"
 Cohesion: 0.29
@@ -455,24 +417,24 @@ Cohesion: 0.67
 Nodes (3): Data classification levels, Security incident severity levels (SEV-1..3), Lost or stolen devices (report within 1 hour)
 
 ## Knowledge Gaps
-- **190 isolated node(s):** `backend`, `name`, `private`, `version`, `type` (+185 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 450 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **37 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **191 isolated node(s):** `backend`, `name`, `private`, `version`, `type` (+186 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 456 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **39 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `User` connect `User` to `collections.py`, `calibrate_grounding.py`, `conversations.py`, `sqlalchemy`, `users.py`, `verify_password`, `test_hardening.py`, `ChatContractTests`, `documents.py`, `upload_document`, `corpus.py`, `crud/document.py`, `get_rag_config`?**
+- **Why does `User` connect `User` to `collections.py`, `calibrate_grounding.py`, `conversations.py`, `sqlalchemy`, `api/dependencies.py`, `users.py`, `ChatContractTests`, `corpus.py`?**
   _High betweenness centrality (0.034) - this node is a cross-community bridge._
-- **Why does `Document` connect `Document` to `search_similar_chunks`, `calibrate_grounding.py`, `rag.py`, `text_extraction.py`, `sqlalchemy`, `User`, `documents.py`, `upload_document`, `corpus.py`, `crud/document.py`?**
-  _High betweenness centrality (0.031) - this node is a cross-community bridge._
+- **Why does `Document` connect `Document` to `retrieval.py`, `calibrate_grounding.py`, `stream_answer`, `text_extraction.py`, `rag.py`, `sqlalchemy`, `User`, `corpus.py`?**
+  _High betweenness centrality (0.028) - this node is a cross-community bridge._
+- **Why does `LexicalSupportTests` connect `LexicalSupportTests` to `test_grounding.py`?**
+  _High betweenness centrality (0.015) - this node is a cross-community bridge._
 - **Are the 41 inferred relationships involving `User` (e.g. with `get_current_user()` and `admin_analytics()`) actually correct?**
   _`User` has 41 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 26 inferred relationships involving `Document` (e.g. with `admin_collections()` and `admin_delete_document()`) actually correct?**
   _`Document` has 26 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `backend`, `name`, `private` to the rest of the system?**
-  _190 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `Frontend Chat & API Clients` be split into smaller, more focused modules?**
-  _Cohesion score 0.053235653235653234 - nodes in this community are weakly interconnected._
-- **Should `IngestionBoundaryTests` be split into smaller, more focused modules?**
-  _Cohesion score 0.12105263157894737 - nodes in this community are weakly interconnected._
+  _191 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `apiFetch` be split into smaller, more focused modules?**
+  _Cohesion score 0.1365079365079365 - nodes in this community are weakly interconnected._
