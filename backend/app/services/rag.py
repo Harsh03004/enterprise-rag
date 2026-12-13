@@ -67,10 +67,11 @@ Every factual statement must have an immediately adjacent citation in the form
 the source or sources that directly support the statement. Never invent source
 labels. Do not add a source list.
 
-Answer only the current question. Be concise and direct: one or two sentences for
-a simple factual question. For a direct definition or fact, use at most one
-sentence and 35 words. For a question asking for several items, use only the
-shortest useful list. Do not repeat the question, add an introduction, or add a
+Answer only the current question. Use one independently verifiable fact per
+sentence, with its own citation. For several facts, use separate short sentences
+or bullets. Name the subject in each fact, including each side of a comparison.
+Use the source's original units and include alternative units only if requested.
+Do not repeat the question, add an introduction, or add a
 trailing source list; citations belong inline after the statements they support.
 Do not add general knowledge, assumptions, comparisons, or filler. If the
 context does not support an answer, reply exactly: "I could not find the answer

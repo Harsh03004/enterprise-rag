@@ -270,6 +270,51 @@ def lexically_supported(claim: str, question: str | None, content: str) -> bool:
     return coverage >= LEXICAL_MIN_COVERAGE
 
 
+DIAMETER_CLAIM = re.compile(
+    r"^(?P<subject>[\w -]+)'s (?:[\w -]+ )?diameter (?:is|of) "
+    r"(?P<value>\d+(?:\.\d+)?) (?P<unit>mm|cm|m|millimeters?|centimeters?|meters?)\b"
+    r"|^(?P<mirror_subject>[\w -]+)'s (?:[\w -]+ )?mirror "
+    r"(?:has a diameter of |is )(?P<mirror_value>\d+(?:\.\d+)?) "
+    r"(?P<mirror_unit>mm|cm|m|millimeters?|centimeters?|meters?)"
+    r"(?: (?:in diameter|across|wide))?",
+    re.IGNORECASE,
+)
+METRIC_LENGTH = re.compile(
+    r"\b(\d+(?:\.\d+)?)[ -]+(mm|cm|m|millimeters?|centimeters?|meters?)\b"
+)
+COMPARISON = re.compile(r"\b(?:compared (?:with|to)|whereas|while|versus)\b")
+
+
+def _diameter_evidence(claim: str, content: str) -> bool | None:
+    """Check explicit metric diameter comparisons without mixing the subjects' values."""
+    normalized = " ".join(claim.lower().replace("’", "'").split()).rstrip(" .")
+    match = DIAMETER_CLAIM.fullmatch(normalized)
+    if not match or not re.search(r"\b(?:diameter|across|wide)\b", normalized):
+        return None
+    subject, value, unit = match.group(1, 2, 3) if match.group(1) else match.group(4, 5, 6)
+    aliases = {"millimeter": "mm", "centimeter": "cm", "meter": "m"}
+    expected = value, aliases.get(unit.rstrip("s"), unit)
+    explicit = set()
+    subject_pattern = re.compile(rf"\b{re.escape(subject)}'s\b")
+    for evidence in evidence_units(content.lower().replace("’", "'")):
+        if "diameter" not in evidence:
+            continue
+        for index, clause in enumerate(COMPARISON.split(evidence)):
+            subject_match = subject_pattern.search(clause)
+            if not subject_match:
+                continue
+            after_subject = clause[subject_match.end():].lstrip()
+            if "diameter" not in clause and (index == 0 or not METRIC_LENGTH.match(after_subject)):
+                continue
+            quantities = {
+                (amount, aliases.get(scale.rstrip("s"), scale))
+                for amount, scale in METRIC_LENGTH.findall(clause)
+            }
+            if len(quantities) == 1:
+                explicit.update(quantities)
+    return expected in explicit if len(explicit) == 1 else None
+
+
 def _best_support(
     claim: Sentence,
     claim_embedding: list[float],
@@ -282,6 +327,15 @@ def _best_support(
 ) -> tuple[int | None, float, str]:
     """Best supporting source among source_ids: (source_id, entailment, basis)."""
     if not source_ids:
+        return None, 0.0, "none"
+    explicit = {
+        source_id: _diameter_evidence(claim.claim, sources[source_id]["_content"])
+        for source_id in sources
+    }
+    for source_id in source_ids:
+        if explicit[source_id]:
+            return source_id, 0.0, "measurement"
+    if any(matches is not None for matches in explicit.values()):
         return None, 0.0, "none"
     hypothesis = _hypothesis(claim.claim, question)
     candidates = [item for item in evidence if item[0] in source_ids]

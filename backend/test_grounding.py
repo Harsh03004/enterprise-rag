@@ -146,6 +146,42 @@ class GroundAnswerTests(GroundingTestCase):
 
 
 class FinalizeAnswerTests(GroundingTestCase):
+    WEBB = [{
+        "id": 1,
+        "_content": (
+            "Webb's primary mirror consists of 18 hexagonal mirror segments, "
+            "which together create a 6.5-meter-diameter (21 ft) mirror, "
+            "compared with Hubble's 2.4 m (7 ft 10 in)."
+        ),
+    }]
+
+    def test_webb_segment_count_and_diameter_as_independent_claims(self):
+        answer, _, status, details = rag.finalize_answer(
+            "Webb's primary mirror consists of 18 hexagonal mirror segments [Source 1].\n"
+            "Webb's primary mirror is 6.5 meters in diameter [Source 1].",
+            self.WEBB,
+        )
+        self.assertEqual(status, "answered")
+        self.assertEqual(details.status, "verified")
+        self.assertIn("18 hexagonal mirror segments", answer)
+        self.assertIn("6.5 meters", answer)
+
+    def test_webb_hubble_diameters_and_swapped_values(self):
+        for webb, hubble, expected in (("6.5", "2.4", "answered"), ("2.4", "6.5", "grounding_failed")):
+            with self.subTest(webb=webb, hubble=hubble):
+                _, _, status, _ = rag.finalize_answer(
+                    f"Webb's primary mirror is {webb} meters in diameter [Source 1].\n"
+                    f"Hubble's primary mirror is {hubble} meters in diameter [Source 1].",
+                    self.WEBB,
+                )
+                self.assertEqual(status, expected)
+
+    def test_wrong_webb_segment_count_is_rejected(self):
+        _, _, status, _ = rag.finalize_answer(
+            "Webb's primary mirror consists of 19 hexagonal mirror segments [Source 1].", self.WEBB,
+        )
+        self.assertEqual(status, "grounding_failed")
+
     def test_model_refusal_returns_plain_refusal_without_sources(self):
         with patch.object(rag, "ground_answer") as ground:
             answer, sources, status, details = rag.finalize_answer(rag.MODEL_REFUSAL_ANSWER, SOURCES)
