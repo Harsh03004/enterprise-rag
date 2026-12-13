@@ -792,6 +792,16 @@ def finalize_answer(
         if is_model_refusal(draft_answer):
             return MODEL_REFUSAL_ANSWER, [], "model_declined", None
 
+        if question and not re.search(r"\b(?:feet|foot|ft|inch(?:es)?|imperial|convert|conversion)\b", question, re.I):
+            # Keep the metric reading and omit optional parenthetical conversions.
+            draft_answer = re.sub(
+                r"(\b\d+(?:\.\d+)?\s+(?:mm|cm|m|millimeters?|centimeters?|meters?))"
+                r"\s*\(\s*\d+(?:\.\d+)?\s*(?:feet|foot|ft|inch(?:es)?|in)"
+                r"(?:\s+\d+(?:\.\d+)?\s*(?:inch(?:es)?|in))?\s*\)",
+                r"\1",
+                draft_answer,
+                flags=re.I,
+            )
         answer, _cited = verify_citations(answer=draft_answer, sources=sources)
         grounding = ground_answer(answer, sources, question=question)
         if grounding.status == "unsupported":

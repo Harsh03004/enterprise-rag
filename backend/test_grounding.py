@@ -149,9 +149,9 @@ class FinalizeAnswerTests(GroundingTestCase):
     WEBB = [{
         "id": 1,
         "_content": (
-            "Webb's primary mirror consists of 18 hexagonal mirror segments, "
-            "which together create a 6.5-meter-diameter (21 ft) mirror, "
-            "compared with Hubble's 2.4 m (7 ft 10 in)."
+            "Webb's primary mirror\n\nconsists of 18 hexagonal\n\nmirror segments, "
+            "which together create a\n\n6.5-meter-diameter (21\n\nft) mirror, "
+            "compared with Hubble's\n\n2.4\n\nm (7 ft 10 in)."
         ),
     }]
 
@@ -170,9 +170,10 @@ class FinalizeAnswerTests(GroundingTestCase):
         for webb, hubble, expected in (("6.5", "2.4", "answered"), ("2.4", "6.5", "grounding_failed")):
             with self.subTest(webb=webb, hubble=hubble):
                 _, _, status, _ = rag.finalize_answer(
-                    f"Webb's primary mirror is {webb} meters in diameter [Source 1].\n"
-                    f"Hubble's primary mirror is {hubble} meters in diameter [Source 1].",
+                    f"Webb's primary mirror is {webb} meters (21 ft) in diameter [Source 1].\n"
+                    f"Hubble's primary mirror is {hubble} meters (7 ft 10 in) in diameter [Source 1].",
                     self.WEBB,
+                    "How wide are Webb's and Hubble's primary mirrors?",
                 )
                 self.assertEqual(status, expected)
 

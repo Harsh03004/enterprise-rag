@@ -296,7 +296,10 @@ def _diameter_evidence(claim: str, content: str) -> bool | None:
     expected = value, aliases.get(unit.rstrip("s"), unit)
     explicit = set()
     subject_pattern = re.compile(rf"\b{re.escape(subject)}'s\b")
-    for evidence in evidence_units(content.lower().replace("’", "'")):
+    # Web extraction can place each inline link or unit in a separate paragraph.
+    # Rejoin those fragments before looking for a subject and its measurement.
+    flattened = " ".join(content.lower().replace("’", "'").split())
+    for evidence in re.split(r"(?<=[.!?])\s+", flattened):
         if "diameter" not in evidence:
             continue
         for index, clause in enumerate(COMPARISON.split(evidence)):
@@ -355,6 +358,9 @@ def _best_support(
     top_score = best.get(top_id, 0.0)
     if top_score >= threshold:
         return top_id, top_score, "entailment"
+    if METRIC_LENGTH.search(claim.claim.lower()) and re.search(r"\b(?:diameter|across|wide)\b", claim.claim, re.I):
+        # Word membership cannot tell which subject a measurement belongs to.
+        return top_id, top_score, "none"
     for source_id in source_ids:
         if lexically_supported(claim.claim, question, sources[source_id]["_content"]):
             return source_id, best.get(source_id, 0.0), "lexical"
